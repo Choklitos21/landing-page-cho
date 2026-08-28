@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  index?: string;
+  meta?: string;
+  headingLevel?: 1 | 2;
+  headingId?: string;
+}
+
+const { title, index, meta, headingLevel = 2, headingId } = Astro.props;
+---
+
+<div class="section-header">
+  {headingLevel === 1 ? (
+    <h1 id={headingId} class="display section-header__title">
+      {title}
+      {index && <span class="section-header__index"> / {index}</span>}
+    </h1>
+  ) : (
+    <h2 id={headingId} class="display section-header__title">
+      {title}
+      {index && <span class="section-header__index"> / {index}</span>}
+    </h2>
+  )}
+  {meta && <span class="label">{meta}</span>}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header__title {
+    font-size: var(--text-2xl);
+    font-weight: 450;
+  }
+
+  .section-header__index {
+    color: var(--color-text-muted);
+    font-size: 0.55em;
+    vertical-align: 0.35em;
+    letter-spacing: 0.06em;
+  }
+</style>

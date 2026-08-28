@@ -1,0 +1,144 @@
+---
+import type { Work } from "../data/site";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { title, meta, tags, slug, description } = work;
+---
+
+<a class="card tile tile--panel" href={`/project/${slug}`} aria-label={`View ${title} case study`}>
+  <header class="tile__head">
+    {meta && <p class="label label--accent tile__meta">{meta}</p>}
+    <h3 class="display tile__title">{title}</h3>
+    {description && <p class="tile__description text-muted">{description}</p>}
+  </header>
+  {tags && (
+    <footer class="tile__tags">
+      {tags.map((tag) => (
+        <span class="label tile__tag">{tag}</span>
+      ))}
+    </footer>
+  )}
+</a>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 19rem;
+    text-decoration: none;
+    color: inherit;
+    padding: 1.5rem;
+    background:
+      linear-gradient(180deg, rgba(167, 232, 200, 0.04), transparent 38%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.015), transparent 55%),
+      var(--color-surface);
+    transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .tile::before,
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+
+  .tile::before {
+    background: linear-gradient(135deg, rgba(167, 232, 200, 0.1), transparent 38%, rgba(236, 235, 231, 0.05));
+  }
+
+  .tile::after {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(167, 232, 200, 0.18), transparent 36%),
+      radial-gradient(circle at 80% 0%, rgba(236, 235, 231, 0.08), transparent 28%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 42%, rgba(167, 232, 200, 0.04));
+    mix-blend-mode: screen;
+    animation: panel-sheen 9s linear infinite;
+  }
+
+  .tile:hover,
+  .tile:focus-visible {
+    border-color: rgba(167, 232, 200, 0.34);
+    transform: translateY(-4px);
+  }
+
+  .tile:hover::before,
+  .tile:hover::after,
+  .tile:focus-visible::before,
+  .tile:focus-visible::after {
+    opacity: 1;
+  }
+
+  .tile:hover::after,
+  .tile:focus-visible::after {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+
+  .tile__head,
+  .tile__tags {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tile__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .tile__meta {
+    width: fit-content;
+    margin: 0;
+  }
+
+  .tile__title {
+    font-size: var(--text-xl);
+    font-weight: 450;
+  }
+
+  .tile__description {
+    font-size: var(--text-sm);
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+
+  .tile__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: auto;
+  }
+
+  .tile__tag {
+    padding: 0.45em 1em;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    color: var(--color-text);
+    background: rgba(11, 11, 12, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  @keyframes panel-sheen {
+    0% {
+      transform: translate3d(-4%, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(4%, -0.3rem, 0);
+    }
+
+    100% {
+      transform: translate3d(-4%, 0, 0);
+    }
+  }
+</style>

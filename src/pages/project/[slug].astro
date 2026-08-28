@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { works } from "../../data/site";
+import ProjectHero from "../../components/ProjectHero.astro";
+import ProjectSection from "../../components/ProjectSection.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
+
+export async function getStaticPaths() {
+  return works
+    .filter((w) => w.slug)
+    .map((work) => ({
+      params: { slug: work.slug },
+      props: { work },
+    }));
+}
+
+const { work } = Astro.props;
+const { title, meta, description } = work;
+---
+
+<BaseLayout title={`${title} — ${meta} — Diego Morales`} description={description}>
+  <main>
+    <ProjectHero work={work} />
+    <ProjectSection work={work} />
+    <ProjectGallery work={work} />
+    <ProjectLinks work={work} />
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    min-height: 100vh;
+  }
+</style>

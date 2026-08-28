@@ -1,0 +1,131 @@
+---
+import GlobeBackground from "./GlobeBackground.astro";
+---
+
+<section class="hero">
+  <GlobeBackground />
+  <div class="hero__fade" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="display hero__title">
+      Diego Morales<br />
+      <em>Software developer</em>
+    </h1>
+
+    <div class="hero__row">
+      <div class="hero__intro-wrap">
+        <p class="hero__intro hero__intro--headline">
+          Turning Business Ideas Into Real-World Software
+        </p>
+        <p class="hero__intro hero__intro--body">
+          I'm a Software Developer focused on transforming business ideas and real-world challenges into modern, scalable, and meaningful digital solutions.
+        </p>
+      </div>
+
+      <a href="#work" class="hero__scroll">
+        <span class="label">Scroll to explore</span>
+        <span class="hero__line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 10vw, 7.5rem) calc(var(--section-gap) * 1.4);
+    overflow: hidden;
+  }
+
+  .hero__fade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--color-bg) 85%);
+  }
+
+  .hero :global(.container) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__title {
+    font-size: var(--text-hero);
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .hero__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 3rem;
+  }
+
+  .hero__intro-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 26rem;
+  }
+
+  .hero__intro {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .hero__intro--headline {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .hero__scroll {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .hero__scroll .label {
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .hero__scroll:hover .label {
+    color: var(--color-text);
+  }
+
+  .hero__line {
+    width: 1px;
+    height: 3.5rem;
+    background: var(--color-border-strong);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: translateY(-100%);
+    animation: drip 2.4s var(--ease-out) infinite;
+  }
+
+  @keyframes drip {
+    0% {
+      transform: translateY(-100%);
+    }
+    55%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero__row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

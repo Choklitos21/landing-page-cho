@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import ProjectListCard from "../../components/ProjectListCard.astro";
+import { works } from "../../data/site";
+
+const featuredWorks = works.filter((w) => w.featured && w.slug);
+---
+
+<BaseLayout title="All Projects — Diego Morales" description="Complete portfolio of projects, case studies, and software work by Diego Morales.">
+  <main>
+    <section class="section projects-page" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="projects-page__header">
+          <SectionHeader
+            title="All Projects"
+            index="01—03"
+            meta="Complete Portfolio"
+            headingLevel={1}
+            headingId="projects-heading"
+          />
+          <p class="text-muted projects-page__intro">
+            Selected work across product, brand, and engineering. Each project links to a detailed case study.
+          </p>
+        </header>
+
+        {featuredWorks.length > 0 && (
+          <section class="projects-page__section" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="label projects-page__section-title">Featured</h2>
+            <div class="projects-page__grid">
+              {featuredWorks.map((work, index) => <ProjectListCard work={work} priority={index === 0} />)}
+            </div>
+          </section>
+        )}
+
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .projects-page {
+    padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-gap);
+  }
+
+  .projects-page__header {
+    margin-bottom: 3rem;
+  }
+
+  .projects-page__intro {
+    max-width: 55ch;
+    margin-top: 1rem;
+    font-size: var(--text-base);
+  }
+
+  .projects-page__section {
+    margin-bottom: 4rem;
+  }
+
+  .projects-page__section:last-child {
+    margin-bottom: 0;
+  }
+
+  .projects-page__section-title {
+    margin-bottom: 1.5rem;
+    color: var(--color-accent);
+  }
+
+  .projects-page__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .projects-page__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .projects-page__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

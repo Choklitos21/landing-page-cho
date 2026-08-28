@@ -1,0 +1,75 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import WorkCard from "./WorkCard.astro";
+import ButtonLink from "./ButtonLink.astro";
+import { works } from "../data/site";
+
+const featuredWorks = works.filter((w) => w.featured && w.slug);
+---
+
+<section class="section works" id="work">
+  <div class="container">
+    <div class="works__header">
+      <SectionHeader title="Featured projects" index="01—03" />
+    </div>
+
+    <div class="works__grid">
+      {featuredWorks.map((work) => <WorkCard work={work} />)}
+    </div>
+
+    <div class="works__footer">
+      <ButtonLink href="/project" class="works__cta">View All Projects</ButtonLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .works__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .works__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .works__footer {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  .works__cta {
+    flex-shrink: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Rebalanced editorial layout for 3 featured works */
+  .works__grid > :global(.tile:nth-child(1)) {
+    grid-column: span 6;
+  }
+
+  .works__grid > :global(.tile:nth-child(2)) {
+    grid-column: span 6;
+  }
+
+  .works__grid > :global(.tile:nth-child(3)) {
+    grid-column: span 12;
+  }
+
+  @media (max-width: 56rem) {
+    .works__grid > :global(article) {
+      grid-column: span 12 !important;
+    }
+
+    .works__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

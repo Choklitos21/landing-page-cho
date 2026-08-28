@@ -1,0 +1,63 @@
+---
+import type { Work } from "../data/site";
+import ButtonLink from "./ButtonLink.astro";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { links } = work;
+
+const hasLinks = links && (links.demo || links.repo || links.backendRepo || links.mobileRepo || links.caseStudy);
+---
+
+{hasLinks && (
+  <footer class="project-links" aria-labelledby="links-heading">
+    <div class="container">
+      <h2 id="links-heading" class="visually-hidden">Project Links</h2>
+      <div class="project-links__group">
+        {links.demo && (
+          <ButtonLink href={links.demo} target="_blank" rel="noopener noreferrer">
+            Live Demo
+          </ButtonLink>
+        )}
+        {links.repo && (
+          <ButtonLink href={links.repo} target="_blank" rel="noopener noreferrer">
+            Frontend Repo
+          </ButtonLink>
+        )}
+        {links.backendRepo && (
+          <ButtonLink href={links.backendRepo} target="_blank" rel="noopener noreferrer">
+            Backend Repo
+          </ButtonLink>
+        )}
+        {links.mobileRepo && (
+          <ButtonLink href={links.mobileRepo} target="_blank" rel="noopener noreferrer">
+            Mobile Repo
+          </ButtonLink>
+        )}
+        {links.caseStudy && (
+          <ButtonLink href={links.caseStudy} target="_blank" rel="noopener noreferrer">
+            Full Case Study
+          </ButtonLink>
+        )}
+      </div>
+    </div>
+  </footer>
+)}
+
+<style>
+  .project-links {
+    padding-block: calc(var(--section-gap) / 2);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .project-links__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+</style>

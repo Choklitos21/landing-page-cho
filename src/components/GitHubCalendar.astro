@@ -1,0 +1,154 @@
+---
+interface Props {
+  weeks: { date: string; count: number }[][];
+  totalContributions: number;
+}
+
+const { weeks, totalContributions } = Astro.props;
+
+const cellSize = 12;
+const gap = 2;
+const cols = weeks.length;
+const rows = 7;
+const width = cols * (cellSize + gap) - gap;
+const height = rows * (cellSize + gap) - gap;
+
+const maxCount = Math.max(...weeks.flatMap(w => w.map(d => d.count)), 1);
+
+const accent = { r: 0xa7, g: 0xe8, b: 0xc8 };
+const surface = { r: 0x14, g: 0x14, b: 0x16 };
+const border = { r: 0xec, g: 0xeb, b: 0xe7, a: 0.08 };
+
+function mix(ratio: number) {
+  const r = Math.round(surface.r + (accent.r - surface.r) * ratio);
+  const g = Math.round(surface.g + (accent.g - surface.g) * ratio);
+  const b = Math.round(surface.b + (accent.b - surface.b) * ratio);
+  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+}
+
+const colors = {
+  none: `rgba(${border.r},${border.g},${border.b},${border.a})`,
+  low: mix(0.2),
+  medium: mix(0.45),
+  high: mix(0.7),
+  peak: `#${accent.r.toString(16).padStart(2, '0')}${accent.g.toString(16).padStart(2, '0')}${accent.b.toString(16).padStart(2, '0')}`,
+};
+
+function getColor(count: number) {
+  if (count === 0) return colors.none;
+  const t = count / maxCount;
+  if (t <= 0.25) return colors.low;
+  if (t <= 0.5) return colors.medium;
+  if (t <= 0.75) return colors.high;
+  return colors.peak;
+}
+
+const today = new Date().toISOString().split('T')[0];
+---
+
+<figure class="github-calendar" role="img" aria-label={`GitHub contribution calendar for ${totalContributions} contributions in the last year`}>
+  <svg viewBox={`0 0 ${width} ${height}`} class="github-calendar__svg">
+    {weeks.map((week, col) =>
+      week.map((day, row) => (
+        <rect
+          x={col * (cellSize + gap)}
+          y={row * (cellSize + gap)}
+          width={cellSize}
+          height={cellSize}
+          rx={2}
+          fill={getColor(day.count)}
+          data-date={day.date}
+          data-count={day.count}
+          class={`github-calendar__cell ${day.date === today ? 'github-calendar__cell--today' : ''}`}
+        />
+      ))
+    )}
+    {today && weeks.flat().some(d => d.date === today) && (
+      <rect
+        x={weeks.findIndex(w => w.some(d => d.date === today)) * (cellSize + gap)}
+        y={weeks.find(w => w.some(d => d.date === today))!.findIndex(d => d.date === today) * (cellSize + gap)}
+        width={cellSize}
+        height={cellSize}
+        rx={2}
+        fill="none"
+        stroke={colors.peak}
+        stroke-width="1.5"
+        class="github-calendar__today-ring"
+      />
+    )}
+  </svg>
+  <figcaption class="github-calendar__legend">
+    <span class="github-calendar__legend-item"><span class="github-calendar__legend-color" style={`background: ${colors.none}`}></span>No contributions</span>
+    <span class="github-calendar__legend-item"><span class="github-calendar__legend-color" style={`background: ${colors.low}`}></span>Low</span>
+    <span class="github-calendar__legend-item"><span class="github-calendar__legend-color" style={`background: ${colors.medium}`}></span>Medium</span>
+    <span class="github-calendar__legend-item"><span class="github-calendar__legend-color" style={`background: ${colors.high}`}></span>High</span>
+    <span class="github-calendar__legend-item"><span class="github-calendar__legend-color" style={`background: ${colors.peak}`}></span>Peak</span>
+  </figcaption>
+</figure>
+
+<style>
+  .github-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .github-calendar__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .github-calendar__cell {
+    cursor: pointer;
+    transition: opacity 0.15s var(--ease-out);
+  }
+
+  .github-calendar__cell:hover {
+    opacity: 0.75;
+  }
+
+  .github-calendar__cell--today {
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+  }
+
+  .github-calendar__today-ring {
+    animation: pulse 2s var(--ease-out) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { stroke-opacity: 0.4; }
+    50% { stroke-opacity: 1; }
+  }
+
+  .github-calendar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .github-calendar__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+
+  .github-calendar__legend-color {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .github-calendar__legend {
+      gap: 0.75rem 1rem;
+    }
+  }
+</style>

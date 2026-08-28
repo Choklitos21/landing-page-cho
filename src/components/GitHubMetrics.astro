@@ -1,0 +1,102 @@
+---
+import Metric from "./Metric.astro";
+import GitHubCalendar from "./GitHubCalendar.astro";
+import { github } from "../data/site";
+import contributions from "../data/github-contributions.json";
+---
+
+<section class="section section--dark-alt github-section" aria-label="GitHub metrics">
+  <div class="container">
+    <div class="card github-metrics">
+      <div class="github-metrics__head">
+        <div class="github-metrics__info">
+          <span class="label eyebrow">GitHub Metrics</span>
+          <p class="github-metrics__body">
+            Consistent, public, and open source. A living record of the craft —
+            every commit shipped to:
+            <a
+              href={`https://github.com/${github.user}`}
+              class="github-metrics__link"
+              target="_blank"
+              rel="noopener noreferrer"
+              translate="no"
+            >
+              @{github.user}</a>
+          </p>
+        </div>
+        <div class="github-metrics__stats">
+          {github.stats.map((stat) => <Metric {...stat} />)}
+          <div class="metric">
+            <p class="display metric__value">{contributions.totalContributions}</p>
+            <p class="label">Total (year)</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="github-metrics__chart">
+        <GitHubCalendar weeks={contributions.weeks} totalContributions={contributions.totalContributions} />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .github-section {
+    padding-block: var(--section-gap);
+  }
+
+  .github-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--color-surface);
+  }
+
+  .github-metrics__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .github-metrics__info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 26rem;
+  }
+
+  .github-metrics__body {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .github-metrics__link {
+    color: var(--color-accent);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur) var(--ease-out);
+  }
+
+  .github-metrics__link:hover {
+    border-color: var(--color-accent);
+  }
+
+  .github-metrics__stats {
+    display: flex;
+    gap: 3rem;
+  }
+
+  .github-metrics__chart {
+    border-top: 1px solid var(--color-border);
+    padding-top: 2rem;
+  }
+
+  @media (max-width: 56rem) {
+    .github-metrics__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import type { Work } from "../data/site";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { title, meta, tags, image, imageAlt, year, role, duration, heroMediaMaxWidth, heroMediaAspectRatio, heroMediaFit } = work;
+---
+
+<header class="project-hero">
+  <div class="container">
+    <div class="project-hero__meta">
+      <p class="label">{meta}</p>
+      {year && <time class="label" datetime={year.toString()}>{year}</time>}
+    </div>
+    <h1 class="display project-hero__title">{title}</h1>
+    {tags && tags.length > 0 && (
+      <ul class="project-hero__tags" role="list" aria-label="Technologies used">
+        {tags.map((tag) => (
+          <li><span class="label project-hero__tag">{tag}</span></li>
+        ))}
+      </ul>
+    )}
+    <dl class="project-hero__details">
+      {role && (
+        <div>
+          <dt class="label">Role</dt>
+          <dd class="text-muted">{role}</dd>
+        </div>
+      )}
+      {duration && (
+        <div>
+          <dt class="label">Duration</dt>
+          <dd class="text-muted">{duration}</dd>
+        </div>
+      )}
+    </dl>
+  </div>
+  {image && (
+    <figure
+      class="project-hero__media"
+      style={heroMediaMaxWidth || heroMediaAspectRatio || heroMediaFit ? `--hero-media-max-width: ${heroMediaMaxWidth || "70%"}; --hero-media-aspect-ratio: ${heroMediaAspectRatio || "16 / 9"}; --hero-media-fit: ${heroMediaFit || "cover"};` : undefined}
+    >
+     <img src={image} alt={imageAlt || title} loading="eager" decoding="async" fetchpriority="high" />
+    </figure>
+  )}
+</header>
+
+<style>
+  .project-hero {
+    position: relative;
+    padding-block: clamp(0.5rem, 1vw, 1rem) calc(var(--section-gap) / 2);
+    overflow: hidden;
+  }
+
+  .project-hero__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-hero__title {
+    font-size: var(--text-hero);
+    max-width: 45ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .project-hero__tag {
+    padding: 0.35em 0.85em;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: rgba(11, 11, 12, 0.4);
+    backdrop-filter: blur(4px);
+  }
+
+  .project-hero__details {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .project-hero__details dt {
+    margin-bottom: 0.25rem;
+  }
+
+  .project-hero__details dd {
+    font-size: var(--text-sm);
+  }
+
+  .project-hero__media {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    max-width: var(--hero-media-max-width, 70%);
+    margin-inline: auto;
+    aspect-ratio: var(--hero-media-aspect-ratio, 16 / 9);
+  }
+
+  .project-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: var(--hero-media-fit, cover);
+    display: block;
+  }
+
+    @media (min-width: 56rem) {
+    .project-hero {
+      padding-block: clamp(0.75rem, 1.5vw, 1.5rem) var(--section-gap);
+    }
+
+    .project-hero__title {
+      font-size: var(--text-giant);
+    }
+  }
+</style>

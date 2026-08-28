@@ -1,0 +1,94 @@
+---
+import type { Work } from "../data/site";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { problem, solution, results } = work;
+
+const sections = [
+  { label: "Problem", content: problem, icon: "⚠" },
+  { label: "Solution", content: solution, icon: "→" },
+  { label: "Results", content: results, icon: "✓" },
+].filter((s) => s.content);
+
+const hasSections = sections.length > 0;
+---
+
+{hasSections && (
+  <section class="project-sections" aria-labelledby="sections-heading">
+    <h2 id="sections-heading" class="display visually-hidden">Project Details</h2>
+
+    <div class="container">
+      <div class="project-sections__grid">
+        {sections.map(({ label, content, icon }) => (
+          <article class="card project-section">
+            <header class="project-section__head">
+              <span class="project-section__icon" aria-hidden="true">{icon}</span>
+              <h3 class="label project-section__label">{label}</h3>
+            </header>
+            <div class="project-section__body">
+              <p class="text-muted">{content}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .project-sections {
+    padding-block: calc(var(--section-gap) / 2);
+  }
+
+  .project-sections__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .project-sections__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .project-section {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project-section__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-section__icon {
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .project-section__label {
+    font-size: var(--text-xs);
+  }
+
+  .project-section__body {
+    flex: 1;
+  }
+
+  .project-section__body p {
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+  }
+
+</style>

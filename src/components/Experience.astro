@@ -1,0 +1,20 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import ExperienceItem from "./ExperienceItem.astro";
+import { experience } from "../data/site";
+---
+
+<section class="section section--dark-alt experience">
+  <div class="container">
+    <SectionHeader title="Experience" index="02—04" meta="Career — 2026" />
+    <div class="experience__list">
+      {experience.map((job) => <ExperienceItem {...job} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience {
+    padding-block: var(--section-gap);
+  }
+</style>

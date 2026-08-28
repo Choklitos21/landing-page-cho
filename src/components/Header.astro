@@ -1,0 +1,164 @@
+---
+import { site, nav } from "../data/site";
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a href="/#top" class="header__logo">{site.logo}<sup>©</sup></a>
+
+    <button
+      class="header__menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Open navigation"
+      data-menu-toggle
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="header__nav" id="primary-navigation" aria-label="Primary">
+      {nav.map((item) => <a href={item.href} class="header__link">{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = header?.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const navigation = header?.querySelector<HTMLElement>(".header__nav");
+
+  if (header && toggle && navigation && !header.dataset.menuInitialized) {
+    header.dataset.menuInitialized = "true";
+
+    const setMenuOpen = (isOpen: boolean) => {
+      header.dataset.menuOpen = String(isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+
+      if (isOpen) {
+        navigation.querySelector<HTMLAnchorElement>("a")?.focus();
+      } else {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setMenuOpen(header.dataset.menuOpen !== "true");
+    });
+
+    navigation.addEventListener("click", () => setMenuOpen(false));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.dataset.menuOpen === "true") {
+        setMenuOpen(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 1.4rem;
+  }
+
+  .header__logo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header__logo sup {
+    font-size: 0.55em;
+    color: var(--color-text-muted);
+  }
+
+  .header__nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  .header__menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .header__menu-toggle span {
+    width: 1rem;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .header[data-menu-open="true"] .header__menu-toggle span:first-child {
+    transform: translateY(0.2rem) rotate(45deg);
+  }
+
+  .header[data-menu-open="true"] .header__menu-toggle span:last-child {
+    transform: translateY(-0.2rem) rotate(-45deg);
+  }
+
+  .header__link {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .header__link:hover {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 48rem) {
+    .header__nav {
+      display: none;
+    }
+
+    .header__menu-toggle {
+      display: inline-flex;
+    }
+
+    .header[data-menu-open="true"] .header__nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.75rem var(--container-pad) 1rem;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      transform: none;
+    }
+
+    .header[data-menu-open="true"] .header__link {
+      padding-block: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,241 @@
+/* ============================================================
+   DIEGO MORALES — Global Styles
+   Editorial dark portfolio. Tokens first, utilities second.
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Palette */
+  --color-bg: #0b0b0c;
+  --color-surface: #141416;
+  --color-surface-2: #1b1b1e;
+  --color-light: #f2f1ed;
+  --color-text: #ecebe7;
+  --color-text-muted: #8b8b86;
+  --color-accent: #a7e8c8;
+  --color-border: rgba(236, 235, 231, 0.08);
+  --color-border-strong: rgba(236, 235, 231, 0.16);
+  --color-section-alt: #0e0e10;
+  --color-footer: #080809;
+  --color-deep: #09090a;
+  --color-black: #000;
+
+  /* Type */
+  --font-serif: "Rubik Variable", "Rubik", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  --text-xs: 0.9375rem;   /* 15px — labels */
+  --text-sm: 1.0625rem;   /* 17px — body small */
+  --text-base: 1.1875rem; /* 19px — body */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.75rem;     /* 28px */
+  --text-2xl: 2.5rem;     /* 40px */
+  --text-3xl: 3.5rem;     /* 56px */
+  --text-hero: clamp(3rem, 8vw, 6.5rem);
+  --text-giant: clamp(2.5rem, 7vw, 5.5rem);
+
+  --tracking-label: 0.18em;
+  --leading-tight: 1.1;
+  --leading-body: 1.75;
+
+  /* Layout */
+  --container-max: 75rem;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-gap: clamp(4rem, 10vw, 8.5rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.4s;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+:target {
+  scroll-margin-top: 5rem;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* ---------- Typography helpers ---------- */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 480;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 420;
+  color: var(--color-accent);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.label--accent {
+  color: var(--color-accent);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout utilities ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+.section--dark-alt {
+  background: var(--color-section-alt);
+}
+
+.section--light {
+  background: var(--color-light);
+  color: var(--color-surface);
+}
+
+/* ---------- Components ---------- */
+
+/* Eyebrow: small caps label with optional rule */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.5em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Underlined text button (READ JOURNAL / STUDIO POLICY) */
+.btn-text {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: inherit;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+
+.btn-text:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Card shell shared by work tiles / panels */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Hairline divider */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

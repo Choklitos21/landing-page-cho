@@ -1,0 +1,120 @@
+---
+/**
+ * Animated globe background (Vanta.js Globe).
+ * Colors mirror CSS tokens — keep in sync with global.css:
+ *   0xa7e8c8 → --color-accent
+ *   0x0b0b0c → --color-bg
+ *   0x8b8b86 → --color-text-muted
+ */
+---
+
+<div class="globe-bg" data-globe aria-hidden="true"></div>
+
+<script>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let effect: any = null;
+  let observer: IntersectionObserver | null = null;
+  let el: HTMLElement | null = null;
+  let session = 0;
+
+  const webglSupported = (() => {
+    try {
+      const canvas = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && canvas.getContext("webgl"));
+    } catch {
+      return false;
+    }
+  })();
+
+  async function start(activeSession: number) {
+    if (effect || !el || !webglSupported || activeSession !== session) return;
+
+    // Lazy-load: three + vanta only fetched when hero is on screen.
+    const [THREE, vanta] = await Promise.all([
+      import("three"),
+      import("vanta/dist/vanta.globe.min"),
+    ]);
+
+    if (effect || !el || activeSession !== session) return;
+
+    // UMD double-default: module.exports = { default: GLOBE }.
+    const GLOBE = vanta.default?.default ?? vanta.default;
+    if (typeof GLOBE !== "function") return;
+
+    window.THREE = THREE;
+    effect = GLOBE({
+      el,
+      THREE,
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200,
+      minWidth: 200,
+      zoom: 0.85,
+      color: 0xa7e8c8,
+      color2: 0x8b8b86,
+      backgroundColor: 0x0b0b0c,
+      showLines: true,
+    });
+  }
+
+  function stop() {
+    if (effect) {
+      effect.destroy();
+      effect = null;
+    }
+  }
+
+  function teardown() {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+
+    stop();
+  }
+
+  function boot() {
+    session += 1;
+    teardown();
+    const activeSession = session;
+
+    el = document.querySelector<HTMLElement>("[data-globe]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!el || !webglSupported) return;
+
+    if (reducedMotion.matches) {
+      el.remove();
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      start(activeSession);
+      return;
+    }
+
+    // Pause rendering while hero is off-screen.
+    observer = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? start(activeSession) : stop()),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+  }
+
+  boot();
+</script>
+
+<style>
+  .globe-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .globe-bg :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

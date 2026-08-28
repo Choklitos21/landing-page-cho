@@ -1,0 +1,95 @@
+---
+interface Props {
+  period: string;
+  role: string;
+  company: string;
+  summary: string;
+  tags: string[];
+}
+
+const { period, role, company, summary, tags } = Astro.props;
+---
+
+<article class="experience-item">
+  <p class="label experience-item__period">{period}</p>
+
+  <div class="experience-item__position">
+    <h3 class="display experience-item__role">{role}</h3>
+    <p class="experience-item__company">{company}</p>
+  </div>
+
+  <div class="experience-item__detail">
+    <p class="experience-item__summary">{summary}</p>
+    <ul class="experience-item__tags">
+      {
+        tags.map((tag) => (
+          <li class="label experience-item__tag">{tag}</li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .experience-item {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 4fr);
+    gap: 2rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--color-border);
+    transition: border-color var(--dur) var(--ease-out);
+  }
+
+  .experience-item:hover {
+    border-top-color: var(--color-accent);
+  }
+
+  .experience-item__period {
+    padding-top: 0.35rem;
+  }
+
+  .experience-item__role {
+    font-size: var(--text-lg);
+    font-weight: 450;
+    margin-bottom: 0.4rem;
+  }
+
+  .experience-item__company {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .experience-item__summary {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .experience-item__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .experience-item__tag {
+    padding: 0.35em 0.9em;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+  }
+
+  .experience-item:hover .experience-item__tag {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  @media (max-width: 56rem) {
+    .experience-item {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>
