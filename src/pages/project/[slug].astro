@@ -20,7 +20,7 @@ const { title, meta, description } = work;
 ---
 
 <BaseLayout title={`${title} — ${meta} — Diego Morales`} description={description}>
-  <main>
+  <main id="main" tabindex="-1">
     <ProjectHero work={work} />
     <ProjectSection work={work} />
     <ProjectGallery work={work} />

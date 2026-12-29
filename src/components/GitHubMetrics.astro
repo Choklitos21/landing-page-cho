@@ -5,15 +5,14 @@ import { github } from "../data/site";
 import contributions from "../data/github-contributions.json";
 ---
 
-<section class="section section--dark-alt github-section" aria-label="GitHub metrics">
+<section class="section section--dark-alt github-section" aria-label="GitHub activity">
   <div class="container">
     <div class="card github-metrics">
       <div class="github-metrics__head">
         <div class="github-metrics__info">
-          <span class="label eyebrow">GitHub Metrics</span>
+          <h2 class="label eyebrow">GitHub Activity</h2>
           <p class="github-metrics__body">
-            Consistent, public, and open source. A living record of the craft —
-            every commit shipped to{" "}
+            The code behind my projects, and the experiments in between, is on GitHub at{" "}
             <a
               href={`https://github.com/${github.user}`}
               class="github-metrics__link"
@@ -25,8 +24,8 @@ import contributions from "../data/github-contributions.json";
           </p>
         </div>
         <div class="github-metrics__stats">
+          <Metric value={String(contributions.totalContributions)} label="Contributions in a year" />
           {github.stats.map((stat) => <Metric {...stat} />)}
-          <Metric value={String(contributions.totalContributions)} label="Total (year)" />
         </div>
       </div>
 

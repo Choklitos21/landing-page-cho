@@ -1,0 +1,48 @@
+---
+import { about } from "../data/site";
+---
+
+<section class="section about" id="about" aria-labelledby="about-heading">
+  <div class="container about__layout">
+    <h2 id="about-heading" class="display about__heading">{about.heading}</h2>
+    <div class="about__text">
+      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-block: var(--section-gap);
+  }
+
+  .about__layout {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .about__heading {
+    font-size: var(--text-2xl);
+    font-weight: 450;
+  }
+
+  .about__text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 60ch;
+    color: var(--color-text-muted);
+  }
+
+  .about__text p:first-child {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  @media (min-width: 56.0625rem) {
+    .about__layout {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+  }
+</style>

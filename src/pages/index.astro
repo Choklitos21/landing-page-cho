@@ -2,15 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Works from "../components/Works.astro";
+import About from "../components/About.astro";
 import TechStack from "../components/TechStack.astro";
 import Experience from "../components/Experience.astro";
 import GitHubMetrics from "../components/GitHubMetrics.astro";
 ---
 
 <BaseLayout>
-  <main>
+  <main id="main" tabindex="-1">
     <Hero />
     <Works />
+    <About />
     <TechStack />
     <Experience />
     <GitHubMetrics />

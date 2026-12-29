@@ -20,6 +20,15 @@ export const site = {
   email: "diego.mm09@hotmail.com",
 };
 
+export const about = {
+  heading: "Hi, I'm Diego",
+  paragraphs: [
+    "I'm a software developer based in Colombia. I work across the stack, from APIs in FastAPI and .NET to interfaces in React and Flutter.",
+    "I like starting from a real need. At Riwi I worked on Órbita, the single sign-on platform that connects its apps, and on TeamUp, a tool for running hackathons and team projects. At Blackbird I built a client dashboard.",
+    "I love programming as much as I love cats, which you may have guessed from Balto, a pet-care app I helped design and build.",
+  ],
+};
+
 export const nav = [
   { label: "Work", href: "/#work" },
   { label: "Projects", href: "/project" },
@@ -88,8 +97,7 @@ export const works: Work[] = [
     links: {
       backendRepo: "https://github.com/Riwi-io-Medellin/orbita-backend",
     },
-    role:
-      "Central Identity provider and internal SSO authorization server for Riwi apps; platform-admin interface for user/app/role management.",
+    role: "Full-stack developer, working on frontend and backend",
     year: 2026,
     tags: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Authlib", "JWT"],
   },
@@ -190,8 +198,7 @@ export interface Experience {
 export const github = {
   user: "Choklitos21",
   stats: [
-    { value: "500+", label: "Contributions" },
-    { value: "30+", label: "Repositories" },
+    { value: "80+", label: "Public repositories" },
   ],
 };
 
