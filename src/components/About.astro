@@ -4,7 +4,6 @@ import { about } from "../data/site";
 
 <section class="section about" id="about" aria-labelledby="about-heading" data-about>
   <div class="about__grid" aria-hidden="true"></div>
-  <div class="about__light" aria-hidden="true"></div>
 
   <div class="container about__layout">
     <h2 id="about-heading" class="display about__heading" data-lit>{about.heading}</h2>
@@ -19,7 +18,7 @@ import { about } from "../data/site";
 
   if (section) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const targets = [section, ...section.querySelectorAll<HTMLElement>("[data-lit]")];
+    const targets = [...section.querySelectorAll<HTMLElement>("[data-lit]")];
 
     // Viewport coordinates: the light trails slightly behind the pointer.
     const pointer = { x: 0, y: 0 };
@@ -95,16 +94,11 @@ import { about } from "../data/site";
   }
 
   /* Grid with bright nodes, echoing the mesh in the hero. */
-  .about__grid,
-  .about__light {
+  .about__grid {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-  }
-
-  .about__grid,
-  .about__light::after {
     background-image:
       radial-gradient(circle, var(--color-accent) 1.5px, transparent 2px),
       linear-gradient(var(--color-accent) 1px, transparent 1px),
@@ -114,31 +108,8 @@ import { about } from "../data/site";
       calc(var(--cell) / -2) calc(var(--cell) / -2),
       0 0,
       0 0;
-  }
-
-  .about__grid {
     opacity: 0.11;
     mask-image: radial-gradient(70rem 32rem at 85% 0%, black, transparent 80%);
-  }
-
-  .about__light {
-    background: radial-gradient(
-      circle calc(var(--light-size) * 1.5) at var(--x, 50%) var(--y, 50%),
-      rgba(167, 232, 200, 0.13),
-      transparent
-    );
-  }
-
-  .about__light::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0.3;
-    mask-image: radial-gradient(
-      circle calc(var(--light-size) * 1.2) at var(--x, 50%) var(--y, 50%),
-      black,
-      transparent
-    );
   }
 
   .about__layout {
@@ -169,7 +140,7 @@ import { about } from "../data/site";
     line-height: 1.6;
   }
 
-  /* The light colors the letters themselves. */
+  /* The light shows only inside the letters; the background stays still. */
   .about[data-active] [data-lit] {
     color: transparent;
     background: radial-gradient(
