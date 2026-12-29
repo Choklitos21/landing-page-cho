@@ -23,9 +23,10 @@ export const site = {
 export const about = {
   heading: "Hi, I'm Diego",
   paragraphs: [
-    "I'm a software developer based in Colombia. I work across the stack, from APIs in FastAPI and .NET to interfaces in React and Flutter.",
-    "I like starting from a real need. At Riwi I worked on Órbita, the single sign-on platform that connects its apps, and on TeamUp, a tool for running hackathons and team projects. At Blackbird I built a client dashboard.",
-    "I love programming as much as I love cats, which you may have guessed from Balto, a pet-care app I helped design and build.",
+    "I'm a full-stack developer based in Colombia. I build web platforms that turn complicated processes into tools people find easy to use.",
+    "I work on the whole product: designing REST APIs and business logic, building the interface, and setting up deployments and continuous integration. I care about clean architecture and performance, so what works today can keep growing tomorrow.",
+    "At Riwi I worked on Órbita, the single sign-on platform that connects its apps, and on TeamUp, which helps teams organize hackathons and projects. I love programming as much as I love cats, which you may have guessed from Balto, a pet-care app I helped design and build.",
+    "I'm open to professional and freelance opportunities, especially in SaaS, artificial intelligence, logistics and event management.",
   ],
 };
 
