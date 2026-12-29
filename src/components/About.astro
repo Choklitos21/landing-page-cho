@@ -2,18 +2,143 @@
 import { about } from "../data/site";
 ---
 
-<section class="section about" id="about" aria-labelledby="about-heading">
+<section class="section about" id="about" aria-labelledby="about-heading" data-about>
+  <div class="about__grid" aria-hidden="true"></div>
+  <div class="about__light" aria-hidden="true"></div>
+
   <div class="container about__layout">
-    <h2 id="about-heading" class="display about__heading">{about.heading}</h2>
+    <h2 id="about-heading" class="display about__heading" data-lit>{about.heading}</h2>
     <div class="about__text">
-      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {about.paragraphs.map((paragraph) => <p data-lit>{paragraph}</p>)}
     </div>
   </div>
 </section>
 
+<script>
+  const section = document.querySelector<HTMLElement>("[data-about]");
+
+  if (section) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const targets = [section, ...section.querySelectorAll<HTMLElement>("[data-lit]")];
+
+    // Viewport coordinates: the light trails slightly behind the pointer.
+    const pointer = { x: 0, y: 0 };
+    const light = { x: 0, y: 0 };
+    let frame = 0;
+
+    const draw = () => {
+      const ease = reducedMotion.matches ? 1 : 0.18;
+      light.x += (pointer.x - light.x) * ease;
+      light.y += (pointer.y - light.y) * ease;
+
+      // Each element paints its own gradient, so it needs local coordinates.
+      const boxes = targets.map((target) => target.getBoundingClientRect());
+      targets.forEach((target, index) => {
+        target.style.setProperty("--x", `${light.x - boxes[index].left}px`);
+        target.style.setProperty("--y", `${light.y - boxes[index].top}px`);
+      });
+
+      const settled = Math.hypot(pointer.x - light.x, pointer.y - light.y) < 0.5;
+      frame = settled ? 0 : requestAnimationFrame(draw);
+    };
+
+    // Checked per event: laptops with a touchscreen may not report a mouse in CSS.
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+
+      if (section.dataset.active !== "true") {
+        light.x = event.clientX;
+        light.y = event.clientY;
+        section.dataset.active = "true";
+      }
+
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+
+    section.addEventListener("pointermove", follow);
+
+    // Keep painting the letters until the light has finished shrinking.
+    section.addEventListener("pointerleave", () => {
+      if (section.dataset.active) section.dataset.active = "fading";
+    });
+    section.addEventListener("transitionend", (event) => {
+      if (event.target === section && section.dataset.active === "fading") delete section.dataset.active;
+    });
+  }
+</script>
+
 <style>
+  /* Registered so the light can grow and shrink smoothly. */
+  @property --light-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+  }
+
   .about {
-    padding-block: var(--section-gap);
+    --cell: 4rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: calc(var(--section-gap) * 1.15);
+    border-block: 1px solid var(--color-border);
+    background:
+      radial-gradient(60rem 30rem at 85% 0%, rgba(167, 232, 200, 0.09), transparent 70%),
+      #0b1411;
+    transition: --light-size 0.5s var(--ease-out);
+  }
+
+  .about[data-active="true"] {
+    --light-size: 17rem;
+  }
+
+  /* Grid with bright nodes, echoing the mesh in the hero. */
+  .about__grid,
+  .about__light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .about__grid,
+  .about__light::after {
+    background-image:
+      radial-gradient(circle, var(--color-accent) 1.5px, transparent 2px),
+      linear-gradient(var(--color-accent) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-accent) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    background-position:
+      calc(var(--cell) / -2) calc(var(--cell) / -2),
+      0 0,
+      0 0;
+  }
+
+  .about__grid {
+    opacity: 0.11;
+    mask-image: radial-gradient(70rem 32rem at 85% 0%, black, transparent 80%);
+  }
+
+  .about__light {
+    background: radial-gradient(
+      circle calc(var(--light-size) * 1.5) at var(--x, 50%) var(--y, 50%),
+      rgba(167, 232, 200, 0.13),
+      transparent
+    );
+  }
+
+  .about__light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    mask-image: radial-gradient(
+      circle calc(var(--light-size) * 1.2) at var(--x, 50%) var(--y, 50%),
+      black,
+      transparent
+    );
   }
 
   .about__layout {
@@ -22,6 +147,7 @@ import { about } from "../data/site";
   }
 
   .about__heading {
+    --base: var(--color-text);
     font-size: var(--text-2xl);
     font-weight: 450;
   }
@@ -30,19 +156,61 @@ import { about } from "../data/site";
     display: grid;
     gap: 1.25rem;
     max-width: 60ch;
-    color: var(--color-text-muted);
+  }
+
+  .about__text p {
+    --base: #9a9b95;
+    color: var(--base);
   }
 
   .about__text p:first-child {
+    --base: #d3d4cf;
     font-size: var(--text-lg);
     line-height: 1.6;
-    color: var(--color-text);
+  }
+
+  /* The light colors the letters themselves. */
+  .about[data-active] [data-lit] {
+    color: transparent;
+    background: radial-gradient(
+      circle max(var(--light-size), 1px) at var(--x, 50%) var(--y, 50%),
+      #fff,
+      var(--color-accent) 45%,
+      var(--base)
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+
+  .about [data-lit]::selection {
+    color: var(--color-bg);
+  }
+
+  @media (forced-colors: active) {
+    .about[data-active] [data-lit] {
+      color: CanvasText;
+      background: none;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .about {
+      --cell: 3rem;
+    }
+
+    .about__grid {
+      opacity: 0.14;
+    }
   }
 
   @media (min-width: 56.0625rem) {
     .about__layout {
       grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
       gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .about__heading {
+      font-size: var(--text-3xl);
     }
   }
 </style>
