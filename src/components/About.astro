@@ -30,7 +30,7 @@ import { about } from "../data/site";
       light.x += (pointer.x - light.x) * ease;
       light.y += (pointer.y - light.y) * ease;
 
-      // Each element masks its own rainbow, so it needs local coordinates.
+      // Each element masks its own colors, so it needs local coordinates.
       const boxes = targets.map((target) => target.getBoundingClientRect());
       targets.forEach((target, index) => {
         target.style.setProperty("--x", `${light.x - boxes[index].left}px`);
@@ -159,10 +159,11 @@ import { about } from "../data/site";
   }
 
   /*
-   * Hovering reveals a moving rainbow inside the letters only. It is a copy of
-   * the text laid exactly on top, visible just around the pointer and silent for
-   * screen readers. The colors are pastels as light as the accent, and repeat
-   * every 36rem, the distance --flow travels, so the loop has no visible jump.
+   * Hovering reveals the page colors flowing inside the letters only. It is a
+   * copy of the text laid exactly on top, visible just around the pointer and
+   * silent for screen readers. Deep green stands in for black, which would be
+   * unreadable on this background. The colors repeat every 36rem, the distance
+   * --flow travels, so the loop has no visible jump.
    */
   .about[data-active] [data-lit]::after {
     content: attr(data-lit) / "";
@@ -173,11 +174,11 @@ import { about } from "../data/site";
     background: repeating-linear-gradient(
       110deg,
       var(--color-accent) calc(var(--flow) - 36rem),
-      #7fe0e6 calc(var(--flow) - 30rem),
-      #8fc2ff calc(var(--flow) - 24rem),
-      #bda9ff calc(var(--flow) - 18rem),
-      #f5a9d6 calc(var(--flow) - 12rem),
-      #f6dd9a calc(var(--flow) - 6rem),
+      #fff calc(var(--flow) - 30rem),
+      var(--color-accent) calc(var(--flow) - 24rem),
+      #4fbf8d calc(var(--flow) - 18rem),
+      #3d9e72 calc(var(--flow) - 12rem),
+      #4fbf8d calc(var(--flow) - 6rem),
       var(--color-accent) var(--flow)
     );
     background-clip: text;
