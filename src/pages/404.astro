@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+---
+
+<BaseLayout
+  title="Page not found — Diego Morales"
+  description="This page doesn't exist or has moved."
+  noindex
+>
+  <main class="not-found">
+    <div class="container">
+      <h1 class="display not-found__title">Page not found</h1>
+      <p class="text-muted not-found__text">
+        This page doesn't exist or has moved. You can still find my work from here.
+      </p>
+      <div class="not-found__links">
+        <ButtonLink href="/project">View All Projects</ButtonLink>
+        <ButtonLink href="/">Go to Home</ButtonLink>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    min-height: 65vh;
+    padding-block: var(--section-gap);
+  }
+
+  .not-found__title {
+    font-size: var(--text-giant);
+    margin-bottom: 1.5rem;
+  }
+
+  .not-found__text {
+    max-width: 45ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+  }
+</style>

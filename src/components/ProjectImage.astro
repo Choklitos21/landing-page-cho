@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import type { HTMLAttributes } from "astro/types";
+import type { ProjectImageSource } from "../data/site";
+
+/**
+ * Raster images are resized and converted to WebP at build time.
+ * String sources are SVGs from public/, which are square and served as is.
+ */
+interface Props extends Omit<HTMLAttributes<"img">, "src" | "alt" | "width" | "height" | "srcset"> {
+  src: ProjectImageSource;
+  alt: string;
+  widths: number[];
+  sizes: string;
+}
+
+const { src, alt, widths, sizes, ...attrs } = Astro.props;
+---
+
+{typeof src === "string" ? (
+  <img src={src} alt={alt} width="512" height="512" {...attrs} />
+) : (
+  <Image
+    src={src}
+    alt={alt}
+    width={Math.min(src.width, Math.max(...widths))}
+    widths={widths.filter((width) => width <= src.width)}
+    sizes={sizes}
+    format="webp"
+    {...attrs}
+  />
+)}

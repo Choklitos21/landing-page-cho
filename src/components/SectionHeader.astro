@@ -46,5 +46,19 @@ const { title, index, meta, headingLevel = 2, headingId } = Astro.props;
     font-size: 0.55em;
     vertical-align: 0.35em;
     letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 48rem) {
+    .section-header {
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header__index {
+      display: none;
+    }
   }
 </style>

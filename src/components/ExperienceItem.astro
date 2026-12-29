@@ -23,7 +23,7 @@ const { period, role, company, summary, tags } = Astro.props;
     <ul class="experience-item__tags">
       {
         tags.map((tag) => (
-          <li class="label experience-item__tag">{tag}</li>
+          <li class="tag experience-item__tag">{tag}</li>
         ))
       }
     </ul>
@@ -75,9 +75,6 @@ const { period, role, company, summary, tags } = Astro.props;
   }
 
   .experience-item__tag {
-    padding: 0.35em 0.9em;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
     transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
   }
 
@@ -89,7 +86,13 @@ const { period, role, company, summary, tags } = Astro.props;
   @media (max-width: 56rem) {
     .experience-item {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 0.75rem;
+      padding-block: 1.75rem;
+    }
+
+    .experience-item:first-child {
+      padding-top: 0;
+      border-top: 0;
     }
   }
 </style>

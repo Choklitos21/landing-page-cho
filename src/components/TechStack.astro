@@ -4,23 +4,7 @@ import { techStack } from "../data/site";
 const row1 = techStack.slice(0, 8);
 const row2 = techStack.slice(8);
 
-function iconUrl(skill: { icon: string | null; color: string; name: string }): string {
-  if (!skill.icon) return "";
-  const jsdelivr = ["csharp", "azuredevops", "amazon"];
-  if (jsdelivr.includes(skill.icon)) {
-    return `https://cdn.jsdelivr.net/npm/simple-icons@14.16.1/icons/${skill.icon}.svg`;
-  }
-  if (skill.icon === "azure") {
-    return "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/azure/azure-original.svg";
-  }
-  return `https://cdn.simpleicons.org/${skill.icon}/${skill.color.replace("#", "")}`;
-}
-
-const iconFilters: Record<string, string> = {
-  "C#": "filter: grayscale(1) brightness(0.6) sepia(1) hue-rotate(220deg) saturate(4) brightness(0.8)",
-  AWS: "filter: grayscale(1) brightness(10)",
-  DevOps: "filter: grayscale(1) brightness(0.8) sepia(1) hue-rotate(180deg) saturate(3) brightness(0.9)",
-};
+const iconUrl = (skill: { icon: string }) => `/icons/tech/${skill.icon}.svg`;
 ---
 
 <section class="section section--dark-alt techstack" id="about">
@@ -44,7 +28,6 @@ const iconFilters: Record<string, string> = {
                 height="28"
                 loading="lazy"
                 class="techstack__icon"
-                style={iconFilters[skill.name] || null}
               />
               <span class="techstack__label">{skill.name}</span>
             </div>
@@ -60,7 +43,6 @@ const iconFilters: Record<string, string> = {
                 height="28"
                 loading="lazy"
                 class="techstack__icon"
-                style={iconFilters[skill.name] || null}
               />
               <span class="techstack__label">{skill.name}</span>
             </div>
@@ -79,7 +61,6 @@ const iconFilters: Record<string, string> = {
                 height="28"
                 loading="lazy"
                 class="techstack__icon"
-                style={iconFilters[skill.name] || null}
               />
               <span class="techstack__label">{skill.name}</span>
             </div>
@@ -95,7 +76,6 @@ const iconFilters: Record<string, string> = {
                 height="28"
                 loading="lazy"
                 class="techstack__icon"
-                style={iconFilters[skill.name] || null}
               />
               <span class="techstack__label">{skill.name}</span>
             </div>

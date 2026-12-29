@@ -13,7 +13,7 @@ import contributions from "../data/github-contributions.json";
           <span class="label eyebrow">GitHub Metrics</span>
           <p class="github-metrics__body">
             Consistent, public, and open source. A living record of the craft —
-            every commit shipped to:
+            every commit shipped to{" "}
             <a
               href={`https://github.com/${github.user}`}
               class="github-metrics__link"
@@ -26,10 +26,7 @@ import contributions from "../data/github-contributions.json";
         </div>
         <div class="github-metrics__stats">
           {github.stats.map((stat) => <Metric {...stat} />)}
-          <div class="metric">
-            <p class="display metric__value">{contributions.totalContributions}</p>
-            <p class="label">Total (year)</p>
-          </div>
+          <Metric value={String(contributions.totalContributions)} label="Total (year)" />
         </div>
       </div>
 
@@ -75,12 +72,12 @@ import contributions from "../data/github-contributions.json";
 
   .github-metrics__link {
     color: var(--color-accent);
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur) var(--ease-out);
+    border-bottom: 1px solid currentColor;
+    transition: color var(--dur) var(--ease-out);
   }
 
   .github-metrics__link:hover {
-    border-color: var(--color-accent);
+    color: var(--color-text);
   }
 
   .github-metrics__stats {
@@ -96,7 +93,24 @@ import contributions from "../data/github-contributions.json";
   @media (max-width: 56rem) {
     .github-metrics__head {
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
+    }
+
+    .github-metrics__stats {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .github-metrics {
+      gap: 1.5rem;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .github-metrics__chart {
+      padding-top: 1.5rem;
     }
   }
 </style>

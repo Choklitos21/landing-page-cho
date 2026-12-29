@@ -1,3 +1,18 @@
+import type { ImageMetadata } from "astro";
+import baltoLogo from "../assets/projects/balto/Balto.png";
+import baltoCover from "../assets/projects/balto/cover.jpeg";
+import baltoDetail1 from "../assets/projects/balto/detail-1.jpeg";
+import baltoDetail2 from "../assets/projects/balto/detail-2.jpeg";
+import baltoDetail3 from "../assets/projects/balto/detail-3.jpeg";
+import baltoDetail4 from "../assets/projects/balto/detail-4.jpeg";
+import teamUpCover from "../assets/projects/team-up/cover.png";
+import teamUpDetail1 from "../assets/projects/team-up/detail-1.png";
+import teamUpDetail2 from "../assets/projects/team-up/detail-2.png";
+import teamUpDetail3 from "../assets/projects/team-up/detail-3.png";
+
+/** Imported raster image, or the path of an SVG in public/. */
+export type ProjectImageSource = ImageMetadata | string;
+
 export const site = {
   name: "Diego Morales",
   role: "Software Developer",
@@ -21,7 +36,7 @@ export interface Work {
   slug: string;
   title?: string;
   meta?: string;
-  image?: string;
+  image?: ProjectImageSource;
   imageAlt?: string;
   tags?: string[];
   featured: boolean;
@@ -29,7 +44,11 @@ export interface Work {
   problem?: string;
   solution?: string;
   results?: string;
-  images?: string[];
+  images?: ImageMetadata[];
+  /** Phone screenshots shown side by side on the projects page. */
+  previews?: ImageMetadata[];
+  /** Background behind the preview on the projects page. */
+  stageColor?: string;
   galleryLayout?: "default" | "mobile";
   heroMediaMaxWidth?: string;
   heroMediaAspectRatio?: string;
@@ -50,6 +69,7 @@ export const works: Work[] = [
   {
     slug: "orbita-backend",
     title: "Órbita",
+    stageColor: "#10261d",
     meta: "Central Identity Backend",
     image: "/landing-icono.svg",
     imageAlt: "Órbita logo icon",
@@ -76,13 +96,15 @@ export const works: Work[] = [
   {
     slug: "balto",
     title: "Balto",
+    stageColor: "#0b3a52",
+    previews: [baltoCover, baltoDetail4, baltoDetail3],
     meta: "Pet-Care Platform",
-    image: "/images/projects/balto/Balto.png",
+    image: baltoLogo,
     imageAlt: "Balto app cover with pet-care interface",
     featured: true,
     galleryLayout: "mobile",
-    heroMediaMaxWidth: "24rem",
-    heroMediaAspectRatio: "9 / 16",
+    heroMediaMaxWidth: "16rem",
+    heroMediaAspectRatio: "1 / 1",
     heroMediaFit: "contain",
     description:
       "Pet-care platform pairing a Clean Architecture .NET 10 API with a Flutter mobile app for pet management and adoption.",
@@ -93,11 +115,11 @@ export const works: Work[] = [
     results:
       "Delivered a scalable platform base with clean separation between domain, application, infrastructure, and API layers, plus a shared mobile experience.",
     images: [
-      "/images/projects/balto/cover.jpeg",
-      "/images/projects/balto/detail-1.jpeg",
-      "/images/projects/balto/detail-2.jpeg",
-      "/images/projects/balto/detail-3.jpeg",
-      "/images/projects/balto/detail-4.jpeg",
+      baltoCover,
+      baltoDetail1,
+      baltoDetail2,
+      baltoDetail3,
+      baltoDetail4,
     ],
     links: {
       backendRepo: "https://github.com/integrador-riwi/back-end-pets",
@@ -110,8 +132,9 @@ export const works: Work[] = [
   {
     slug: "teamup",
     title: "TeamUp",
+    stageColor: "#2a2360",
     meta: "Project Management Platform",
-    image: "/images/projects/team-up/cover.png",
+    image: teamUpCover,
     imageAlt: "TeamUp dashboard with event and project management views",
     featured: true,
     description:
@@ -123,12 +146,11 @@ export const works: Work[] = [
     results:
       "Centralized event workflows, live ranking updates, and QR voting with anti-fraud checks, GitHub automation, and AI duplicate detection.",
     images: [
-      "/images/projects/team-up/detail-1.png",
-      "/images/projects/team-up/detail-2.png",
-      "/images/projects/team-up/detail-3.png",
+      teamUpDetail1,
+      teamUpDetail2,
+      teamUpDetail3,
     ],
     links: {
-      demo: "https://team-up.crudzaso.com",
       repo: "https://github.com/integrador-riwi/front-end",
       backendRepo: "https://github.com/integrador-riwi/back-end",
     },
@@ -140,21 +162,21 @@ export const works: Work[] = [
 ];
 
 export const techStack = [
-  { name: ".NET", icon: "dotnet", color: "#512BD4" },
-  { name: "C#", icon: "csharp", color: "#239120" },
-  { name: "JavaScript", icon: "javascript", color: "#F7DF1E" },
-  { name: "TypeScript", icon: "typescript", color: "#3178C6" },
-  { name: "SQL", icon: "mysql", color: "#4479A1" },
-  { name: "NoSQL", icon: "mongodb", color: "#47A248" },
-  { name: "Python", icon: "python", color: "#3776AB" },
-  { name: "FastAPI", icon: "fastapi", color: "#009688" },
-  { name: "NestJS", icon: "nestjs", color: "#E0234E" },
-  { name: "Angular", icon: "angular", color: "#DD0031" },
-  { name: "CSS", icon: "css", color: "#264DE4" },
-  { name: "SASS", icon: "sass", color: "#CC6699" },
-  { name: "DevOps", icon: "azuredevops", color: "#0078D7" },
-  { name: "AWS", icon: "amazon", color: "#FF9900" },
-  { name: "Azure", icon: "azure", color: "#0089D6" },
+  { name: ".NET", icon: "dotnet" },
+  { name: "C#", icon: "csharp" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "SQL", icon: "mysql" },
+  { name: "NoSQL", icon: "mongodb" },
+  { name: "Python", icon: "python" },
+  { name: "FastAPI", icon: "fastapi" },
+  { name: "NestJS", icon: "nestjs" },
+  { name: "Angular", icon: "angular" },
+  { name: "CSS", icon: "css" },
+  { name: "SASS", icon: "sass" },
+  { name: "DevOps", icon: "azuredevops" },
+  { name: "AWS", icon: "aws" },
+  { name: "Azure", icon: "azure" },
 ];
 
 export interface Experience {

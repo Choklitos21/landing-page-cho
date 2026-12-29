@@ -5,29 +5,70 @@
  *   0xa7e8c8 → --color-accent
  *   0x0b0b0c → --color-bg
  *   0x8b8b86 → --color-text-muted
+ *
+ * A still image of the globe is always painted first. The live version replaces
+ * it once the page is idle, only on larger screens with real GPU rendering.
  */
+import globeDesktop from "../assets/globe-desktop.webp";
+import globeMobile from "../assets/globe-mobile.webp";
 ---
 
-<div class="globe-bg" data-globe aria-hidden="true"></div>
+<div
+  class="globe-bg"
+  data-globe
+  aria-hidden="true"
+  style={`--globe-desktop: url("${globeDesktop.src}"); --globe-mobile: url("${globeMobile.src}")`}
+></div>
 
 <script>
+  import { hasFastWebgl } from "../lib/webgl-support";
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let effect: any = null;
   let observer: IntersectionObserver | null = null;
   let el: HTMLElement | null = null;
   let session = 0;
 
-  const webglSupported = (() => {
-    try {
-      const canvas = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && canvas.getContext("webgl"));
-    } catch {
-      return false;
+  // Creating a software WebGL context can block for hundreds of milliseconds,
+  // so the check runs in a worker wherever OffscreenCanvas is available.
+  function checkWebgl(): Promise<boolean> {
+    if (!("OffscreenCanvas" in window)) {
+      return Promise.resolve(hasFastWebgl(document.createElement("canvas")));
     }
-  })();
+
+    return new Promise((resolve) => {
+      const worker = new Worker(new URL("../lib/webgl-support.worker.ts", import.meta.url), { type: "module" });
+      const finish = (supported: boolean) => {
+        worker.terminate();
+        resolve(supported);
+      };
+      worker.onmessage = (event: MessageEvent<boolean>) => finish(event.data);
+      worker.onerror = () => finish(false);
+    });
+  }
+
+  function canAnimate() {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    return (
+      window.matchMedia("(min-width: 48.0625rem)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !saveData &&
+      (navigator.hardwareConcurrency ?? 4) >= 4
+    );
+  }
+
+  function whenIdle(callback: () => void) {
+    const schedule = () =>
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(callback, { timeout: 3000 })
+        : setTimeout(callback, 500);
+
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+  }
 
   async function start(activeSession: number) {
-    if (effect || !el || !webglSupported || activeSession !== session) return;
+    if (effect || !el || activeSession !== session) return;
 
     // Lazy-load: three + vanta only fetched when hero is on screen.
     const [THREE, vanta] = await Promise.all([
@@ -74,20 +115,14 @@
     stop();
   }
 
-  function boot() {
+  async function boot() {
     session += 1;
     teardown();
     const activeSession = session;
 
     el = document.querySelector<HTMLElement>("[data-globe]");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (!el || !webglSupported) return;
-
-    if (reducedMotion.matches) {
-      el.remove();
-      return;
-    }
+    if (!el || !canAnimate() || !(await checkWebgl())) return;
+    if (activeSession !== session) return;
 
     if (!("IntersectionObserver" in window)) {
       start(activeSession);
@@ -102,7 +137,7 @@
     observer.observe(el);
   }
 
-  boot();
+  whenIdle(boot);
 </script>
 
 <style>
@@ -110,6 +145,16 @@
     position: absolute;
     inset: 0;
     z-index: 0;
+    background: var(--globe-desktop) center / cover no-repeat;
+  }
+
+  @media (max-width: 48rem) {
+    .globe-bg {
+      inset: auto 0 0;
+      height: 23rem;
+      background: var(--globe-mobile) right top / 24.375rem auto no-repeat;
+      mask-image: linear-gradient(to bottom, transparent, black 4rem);
+    }
   }
 
   .globe-bg :global(canvas) {

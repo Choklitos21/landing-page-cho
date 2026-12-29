@@ -122,7 +122,28 @@ import GlobeBackground from "./GlobeBackground.astro";
     }
   }
 
+  /* The globe sits below the text instead of behind it. */
   @media (max-width: 48rem) {
+    .hero {
+      padding-block: 3rem 21rem;
+    }
+
+    .hero__title {
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__intro-wrap {
+      gap: 0.75rem;
+    }
+
+    .hero__fade {
+      height: 8rem;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
     .hero__row {
       flex-direction: column;
       align-items: flex-start;
